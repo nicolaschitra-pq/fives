@@ -1,0 +1,508 @@
+<html>
+<head>
+    <title>Food E-Commerce</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f5f5f5;
+}
+
+.header-canva{
+    background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+    text-shadow:2px 2px 5px black;
+}
+
+nav ul{
+    list-style:none;
+    background:#333;
+    padding:0;
+    margin:0;
+}
+
+nav ul li{
+    display:inline-block;
+    position:relative;
+    padding:15px 20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+.submenu{
+    display:none;
+    position:absolute;
+    background:white;
+    min-width:150px;
+    padding:0;
+    border:1px solid black;
+    z-index:10;
+}
+
+.submenu li{
+    display:block;
+    padding:10px;
+}
+
+.submenu li a{
+    color:black;
+}
+
+.submenu li:hover{
+    background:lightgray;
+}
+
+nav ul li:hover .submenu{
+    display:block;
+}
+
+form{
+    margin:20px;
+    background:white;
+    padding:15px;
+    width:250px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+    width:90%;
+    padding:8px;
+    border-radius:5px;
+    border:1px solid gray;
+}
+
+button{
+    margin-top:8px;
+    padding:8px;
+    border:none;
+    border-radius:5px;
+    background:orange;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkorange;
+}
+
+h2{
+    margin-left:20px;
+}
+
+.produk{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+    justify-content:center;
+}
+
+.card{
+    width:180px;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:130px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+#hasil{
+    margin:20px;
+    padding:10px;
+    width:220px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 5px gray;
+}
+
+#cartBox{
+    position:fixed;
+    right:10px;
+    top:100px;
+    background:white;
+    width:200px;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+#cartList{
+    list-style:none;
+    padding:0;
+}
+
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+.popup{
+    position:fixed;
+    top:-100px;
+    left:50%;
+    transform:translateX(-50%);
+    background:orange;
+    color:white;
+    padding:15px 30px;
+    border-radius:10px;
+    font-size:18px;
+    transition:0.5s;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.popup.show{
+    top:50px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="popup" class="popup">
+    <p id="popupText"></p>
+</div>
+
+<header class="header-canva">
+    <h1>Warkop Online</h1>
+    <p>Belanja makanan kesukaanmu</p>
+</header>
+
+<div id="cartBox">
+    <h3>Keranjang</h3>
+    <ul id="cartList"></ul>
+    <p id="totalHarga">Total: Rp 0</p>
+</div>
+
+<nav>
+    <ul>
+
+        <li>
+            <a href="#">Makanan</a>
+            <ul class="submenu">
+                <li><a href="#">Breakfast</a></li>
+                <li><a href="#">Traditional</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#">Minuman</a>
+            <ul class="submenu">
+                <li><a href="#">Cold Drink</a></li>
+                <li><a href="#">Hot Drink</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#">Snack</a>
+            <ul class="submenu">
+                <li><a href="#">Ringan</a></li>
+                <li><a href="#">Berat</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#">Promo</a>
+            <ul class="submenu">
+                <li><a href="#">Diskon</a></li>
+                <li><a href="#">Bundle</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#">Register</a>
+            <ul class="submenu">
+                <li><a href="#">Daftar</a></li>
+                <li><a href="#">Login</a></li>
+            </ul>
+        </li>
+
+    </ul>
+</nav>
+
+<h2 id="form">Form Pendaftaran</h2>
+
+<form id="formPendaftaran">
+
+Nama:<br>
+<input type="text" id="nama"><br><br>
+
+Kelas:<br>
+<input type="text" id="kelas"><br><br>
+
+<button type="button" id="okBTN">Daftar</button>
+<button type="button" id="clearBTN">Clear</button>
+
+</form>
+
+<div id="hasil"></div>
+
+<h2 id="makanan">Produk Makanan</h2>
+
+<div class="produk">
+
+<div class="card">
+<img src="https://tornadoughalli.com/wp-content/uploads/2023/06/THE-BEST-CHEESEBURGER-RECIPE-FINALS-3-1.jpg">
+<h3>Burger</h3>
+<p>Cheese Burger</p>
+<p>Harga: Rp 25.000</p>
+<button onclick="beli('Burger',25000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://www.inspiredtaste.net/wp-content/uploads/2023/08/Cheese-Pizza-2-1200.jpg">
+<h3>Pizza</h3>
+<p>Pizza Keju</p>
+<p>Harga: Rp 40.000</p>
+<button onclick="beli('Pizza',40000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://asset.kompas.com/crops/pbx_yXJty_AXSF_LLbyppjE8A1k=/72x15:952x601/1200x800/data/photo/2022/08/01/62e73d60a9595.jpg">
+<h3>Ayam Goreng</h3>
+<p>Ayam Crispy</p>
+<p>Harga: Rp 20.000</p>
+<button onclick="beli('Ayam Goreng',20000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://assets.unileversolutions.com/recipes-v2/258063.jpg">
+<h3>Nasi Goreng</h3>
+<p>Nasi Goreng Spesial</p>
+<p>Harga: Rp 18.000</p>
+<button onclick="beli('Nasi Goreng',18000)">Buy</button>
+</div>
+
+</div>
+
+<h2 id="minuman">Minuman</h2>
+
+<div class="produk">
+
+<div class="card">
+<img src="https://www.cookmeindonesian.com/wp-content/uploads/2021/09/es-jeruk-final2.jpg">
+<h3>Es Jeruk</h3>
+<p>Minuman Segar</p>
+<p>Harga: Rp 10.000</p>
+<button onclick="beli('Es Jeruk',10000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Iced_Tea_from_flickr.jpg/250px-Iced_Tea_from_flickr.jpg">
+<h3>Es Teh</h3>
+<p>Es Teh Manis</p>
+<p>Harga: Rp 8.000</p>
+<button onclick="beli('Es Teh',8000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://umkm.asahankab.go.id/asset/foto_produk/kopi_panas3.png">
+<h3>Kopi Panas</h3>
+<p>Kopi Hangat</p>
+<p>Harga: Rp 12.000</p>
+<button onclick="beli('Kopi Panas',12000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://umkm.asahankab.go.id/asset/foto_produk/Teh-tawar-manis3.jpg">
+<h3>Teh Panas</h3>
+<p>Teh Hangat</p>
+<p>Harga: Rp 7.000</p>
+<button onclick="beli('Teh Panas',7000)">Buy</button>
+</div>
+
+</div>
+
+<h2 id="snack">Snack</h2>
+
+<div class="produk">
+
+<div class="card">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjP6KZYNwSAAl7nFGlvHM3gJynAw1ELx1m3FSfsoimrNDqSIAXRcfKqdJObyzEWVjK4ogVwUMMZsZ7xjYefO2tvNky8LsZxU78e_3qs_7XMb7SI7mMP2Jo0BnWG_u7HGIOK-sfxe0V6NDUP/s1200/keripik-kentang-1.jpg">
+<h3>Keripik Kentang</h3>
+<p>Snack Ringan</p>
+<p>Harga: Rp 12.000</p>
+<button onclick="beli('Keripik Kentang',12000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://www.unileverfoodsolutions.co.id/dam/global-ufs/mcos/SEA/calcmenu/recipes/ID-recipes/Chicken-Stuffed-Peppers/Cireng%20isi%20Ayam-640.jpg">
+<h3>Cireng</h3>
+<p>Snack Gurih</p>
+<p>Harga: Rp 12.000</p>
+<button onclick="beli('Cireng',12000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://www.awesomecuisine.com/wp-content/uploads/2009/05/french-fries.jpg">
+<h3>French Fries</h3>
+<p>Kentang Goreng</p>
+<p>Harga: Rp 15.000</p>
+<button onclick="beli('French Fries',15000)">Buy</button>
+</div>
+
+<div class="card">
+<img src="https://www.allrecipes.com/thmb/DOhcP7hAGP_ams-a-M8A-16TeK4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/AR-161469-the-best-ever-chicken-nuggets-DDMFS-4x3-e0f5af0ce26241d888967904f66962c7.jpg">
+<h3>Chicken Nugget</h3>
+<p>Nugget Ayam</p>
+<p>Harga: Rp 18.000</p>
+<button onclick="beli('Chicken Nugget',18000)">Buy</button>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Food Store | Dibuat oleh siswa SMA</p>
+</footer>
+
+<script>
+
+var menuLinks = document.querySelectorAll("nav a");
+
+for(var i=0; i<menuLinks.length; i++){
+
+    menuLinks[i].onclick = function(e){
+
+        e.preventDefault();
+
+        var teks = this.innerText;
+
+        if(teks=="Breakfast" || teks=="Traditional"){
+            document.getElementById("makanan").scrollIntoView({
+                behavior:"smooth"
+            });
+
+            showPopup("Menu Makanan Dipilih");
+        }
+
+        else if(teks=="Cold Drink" || teks=="Hot Drink"){
+            document.getElementById("minuman").scrollIntoView({
+                behavior:"smooth"
+            });
+
+            showPopup("Menu Minuman Dipilih");
+        }
+
+        else if(teks=="Ringan" || teks=="Berat"){
+            document.getElementById("snack").scrollIntoView({
+                behavior:"smooth"
+            });
+
+            showPopup("Menu Snack Dipilih");
+        }
+
+        else if(teks=="Diskon"){
+            showPopup("Diskon 50%");
+        }
+
+        else if(teks=="Bundle"){
+            showPopup("Bundle Hemat");
+        }
+
+        else if(teks=="Daftar"){
+            document.getElementById("form").scrollIntoView({
+                behavior:"smooth"
+            });
+
+            showPopup("Silakan Daftar");
+        }
+
+        else if(teks=="Login"){
+            showPopup("Login Belum Tersedia");
+        }
+
+    };
+
+}
+
+document.getElementById("okBTN").onclick = function(){
+
+    var nama = document.getElementById("nama").value;
+    var kelas = document.getElementById("kelas").value;
+
+    document.getElementById("hasil").innerHTML =
+    "Nama : " + nama + "<br>" +
+    "Kelas : " + kelas;
+
+}
+
+document.getElementById("clearBTN").onclick = function(){
+
+    document.getElementById("formPendaftaran").reset();
+
+    document.getElementById("hasil").innerHTML = "";
+
+}
+
+var total = 0;
+
+function beli(namaProduk, harga){
+
+    var list = document.getElementById("cartList");
+
+    var item = document.createElement("li");
+
+    item.innerText = namaProduk + " - Rp " + harga;
+
+    list.appendChild(item);
+
+    total += harga;
+
+    document.getElementById("totalHarga").innerText =
+    "Total : Rp " + total;
+
+    showPopup(namaProduk + " berhasil ditambahkan");
+}
+
+function showPopup(text){
+
+    var popup = document.getElementById("popup");
+
+    var popupText = document.getElementById("popupText");
+
+    popupText.innerText = text;
+
+    popup.classList.add("show");
+
+    setTimeout(function(){
+
+        popup.classList.remove("show");
+
+    },2000);
+
+}
+
+</script>
+
+</body>
+</html>
